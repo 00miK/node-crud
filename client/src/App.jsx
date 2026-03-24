@@ -29,46 +29,33 @@ function App() {
 
   return (
     <div
-      style={{ maxWidth: "500px", margin: "40px auto", fontFamily: "Arial" }}
+      className="container mt-5"
+      style={{ maxWidth: "600px", fontFamily: "Roboto, sans-serif" }}
     >
-      <h1>Liste des Items</h1>
-      <div style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
+      <h1 className="mb-4 text-center">Liste des Items</h1>
+      <div className="input-group mb-4">
         <input
           type="text"
+          className="form-control"
           value={newItem}
           onChange={(e) => setNewItem(e.target.value)}
           onKeyPress={(e) => e.key === "Enter" && handleAdd()}
           placeholder="Ajouter un item..."
-          style={{ flex: 1, padding: "8px", fontSize: "15px" }}
         />
-        <button onClick={handleAdd} style={{ padding: "8px 16px" }}>
+        <button className="btn btn-primary" onClick={handleAdd}>
           Ajouter
         </button>
       </div>
-      <ul style={{ listStyle: "none", padding: 0 }}>
+      <ul className="list-group">
         {items.map((item) => (
           <li
             key={item._id}
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              padding: "10px",
-              background: "#f5f5f5",
-              marginBottom: "8px",
-              borderRadius: "6px",
-            }}
+            className="list-group-item d-flex justify-content-between align-items-center"
           >
             <span>{item.name}</span>
             <button
+              className="btn btn-danger btn-sm"
               onClick={() => handleDelete(item._id)}
-              style={{
-                background: "red",
-                color: "white",
-                border: "none",
-                borderRadius: "4px",
-                padding: "4px 10px",
-                cursor: "pointer",
-              }}
             >
               Supprimer
             </button>
